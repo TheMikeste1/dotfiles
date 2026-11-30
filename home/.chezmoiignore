@@ -29,3 +29,35 @@ bin/
 {{ end }}
 
 **/.dotfiles_include
+
+# Kiro volatile settings
+.kiro/settings/*.lock
+.kiro/settings/*_state.json
+
+# Kiro authentication and session state
+.kiro/identities/**
+.kiro/sessions/**
+.kiro/session-index/**
+.kiro/session-leases/**
+.kiro/session-relationships/**
+.kiro/workspace-roots/**
+
+# Kiro logs and runtime data
+.kiro/logs/**
+.kiro/crew/**
+.kiro/crew-auth-staging/**
+.kiro/crew-python/**
+.kiro/enterprise-management/**
+.kiro/mates/**
+
+# Kiro migration metadata
+.kiro/.trust-migration.json
+
+# Generated or installation-specific agents
+.kiro/agents/.kirocrew-agents.lock
+.kiro/agents/kirocrew.lock
+.kiro/agents/kirocrew*.json
+.kiro/agents/agent_config.json.example
+
+# Installed Powers
+.kiro/powers/**

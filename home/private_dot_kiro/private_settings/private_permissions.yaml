@@ -1,0 +1,42 @@
+rules:
+  - capability: skill
+    effect: allow
+    match:
+      - "*"
+  - capability: shell
+    effect: ask
+    match:
+      - git commit
+      - git commit *
+      - git push
+      - git push *
+      - git reset
+      - git reset *
+  - capability: shell
+    effect: allow
+    match:
+      - git *
+      - ls *
+      - printf *
+      - grep *
+      - true *
+      - head *
+      - sort *
+      - wc *
+      - exit *
+      - print *
+      - jq *
+      - nl *
+      - /bin/ls *
+      - stat *
+      - python3 *
+      - /usr/bin/nl *
+      - awk *
+      - echo *
+      - command -v *
+      - prettier *
+      - set *
+      - cmp *
+      - sha256sum *
+      - tail *
+      - sed *

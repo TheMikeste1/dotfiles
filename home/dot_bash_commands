@@ -19,4 +19,23 @@ function git() {
         git.exe "$@"
     fi
 }
+
+# Open a folder as a Kiro WSL remote workspace.
+function kiro-wsl() {
+    local distro="${WSL_DISTRO_NAME:-Ubuntu}"
+    local target
+
+    target="$(realpath -m -- "${1:-.}")" || return 1
+
+    case "$target" in
+        /) ;;
+        *) target="${target%/}/" ;;
+    esac
+
+    ELECTRON_RUN_AS_NODE=1 \
+        "$WINDOWS_HOMEDIR/AppData/Local/Programs/Kiro/Kiro.exe" \
+        "$WINDOWS_USER_PROFILE/AppData/Local/Programs/Kiro/resources/app/out/cli.js" \
+        --remote "wsl+${distro}" \
+        "$target"
+}
 fi

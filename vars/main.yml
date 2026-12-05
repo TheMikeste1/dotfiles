@@ -72,7 +72,7 @@ managed_packages:
     pkg_name: commitizen
   - name: lefthook
     install_with: go
-    url: github.com/evilmartians/lefthook
+    url: github.com/evilmartians/lefthook/v2
     version: latest
   - name: fzf
     install_with: go

@@ -181,19 +181,47 @@ bindkey -M emacs " " abbr-expand-and-insert
 bindkey -M emacs "^ " magic-space
 
 # History
-export HISTSIZE=5000
-export HISTFILE="$HOME/.zsh_history"
-export SAVEHIST="$HISTSIZE"
-export HISTDUP=erase
-setopt appendhistory
-setopt sharehistory
-setopt hist_ignore_space
-setopt hist_ignore_all_dups
-setopt hist_save_no_dups
-setopt hist_ignore_dups
-setopt hist_find_no_dups
+if [[ "$TERM_PROGRAM" == "kiro" ]]; then
+  # Keep history in memory only (never written to disk) without breaking Zsh internals
+  unset HISTFILE
+  export HISTSIZE=100
+  export SAVEHIST=0
+  unsetopt appendhistory sharehistory inc_append_history inc_append_history_time
+
+  # Prevent pagers from blocking output
+  export PAGER=cat
+  export GIT_PAGER=cat
+
+  # Minimal prompt (must be set BEFORE sourcing Kiro shell integration)
+  PROMPT='%~ %# '
+  RPROMPT=''
+
+  # Re-apply Kiro shell integration so PROMPT doesn't clobber OSC markers
+  KIRO_SHELL_INT="$HOME/.kiro-server/bin/ecd57c8b8d8400ecdad4fea660cb0004aaea94d2/out/vs/workbench/contrib/terminal/common/scripts/shellIntegration-rc.zsh"
+  [[ -f "$KIRO_SHELL_INT" ]] && source "$KIRO_SHELL_INT"
+
+  # Only time out when Zsh is actively waiting at an interactive prompt (ZLE)
+  TMOUT=120
+  TRAPALRM() {
+    if zle; then
+      exit 0
+    fi
+  }
+else
+  export HISTSIZE=5000
+  export HISTFILE="$HOME/.zsh_history"
+  export SAVEHIST="$HISTSIZE"
+  export HISTDUP=erase
+  setopt appendhistory
+  setopt sharehistory
+  setopt hist_ignore_space
+  setopt hist_ignore_all_dups
+  setopt hist_save_no_dups
+  setopt hist_ignore_dups
+  setopt hist_find_no_dups
+fi
 
 # Machine-specific settings and overrides
 if [ -f "$HOME/.local.zshrc" ]; then
-    source "$HOME/.local.zshrc"
+  source "$HOME/.local.zshrc"
 fi

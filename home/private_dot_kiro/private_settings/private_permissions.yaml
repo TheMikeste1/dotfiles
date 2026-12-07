@@ -15,28 +15,98 @@ rules:
   - capability: shell
     effect: allow
     match:
-      - git *
-      - ls *
-      - printf *
-      - grep *
-      - true *
-      - head *
-      - sort *
-      - wc *
-      - exit *
-      - print *
-      - jq *
-      - nl *
+      - (( *
       - /bin/ls *
-      - stat *
-      - python3 *
+      - /usr/bin/ctest *
       - /usr/bin/nl *
+      - /usr/bin/python3 *
+      - IFS='|' read *
       - awk *
-      - echo *
-      - command -v *
-      - prettier *
-      - set *
+      - base64 *
+      - cat *
+      - clang-format *
+      - clang-tidy *
+      - clangd *
+      - cmake *
+      - cmake-format *
+      - cmake-lint *
       - cmp *
-      - sha256sum *
-      - tail *
+      - command -v *
+      - command ls *
+      - continue *
+      - cpack *
+      - cppcheck *
+      - ctest *
+      - cut *
+      - diff *
+      - dos2unix *
+      - doxygen *
+      - echo *
+      - env
+      - exit *
+      - file *
+      - find *
+      - free *
+      - gersemi *
+      - getent hosts *
+      - git *
+      - grep *
+      - head *
+      - ip *
+      - journalctl *
+      - jq *
+      - ldd *
+      - lefthook *
+      - locale *
+      - ls *
+      - mkdir *
+      - mktemp *
+      - ninja *
+      - nl *
+      - nproc *
+      - od *
+      - pgrep *
+      - prettier *
+      - print *
+      - printf *
+      - ps *
+      - pwd *
+      - pytest *
+      - python3 *
+      - readlink *
+      - realpath *
+      - ruff *
       - sed *
+      - set *
+      - setopt *
+      - sha256sum *
+      - shellcheck *
+      - sort *
+      - ss *
+      - stat *
+      - strings *
+      - tail *
+      - tar *
+      - test *
+      - tr *
+      - true *
+      - uname *
+      - uncrustify *
+      - uniq *
+      - uptime *
+      - uv *
+      - wc *
+      - which *
+      - wslpath *
+  - capability: workflow
+    effect: allow
+    match:
+      - replace_remaining
+  - capability: fs_read
+    effect: allow
+    match:
+      - "**"
+  - capability: fs_write
+    effect: allow
+    match:
+      - /tmp/**

@@ -1,5 +1,5 @@
 ---
-inclusion: auto
+inclusion: always
 name: naming-discipline
 description: Naming and placement rules for utility functions, helper functions, shared modules, namespaces, and generic containers. Use when adding, moving, reviewing, or renaming such code.
 ---

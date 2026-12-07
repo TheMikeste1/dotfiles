@@ -10,7 +10,6 @@
 .nvim/
 .venv
 .vscode/
-AGENTS.md
 CMakeKits.json
 __cmake_systeminformation/
 compile_commands.json
@@ -19,7 +18,7 @@ lefthook.yml
 memories/
 
 # Kiro project resources: ignore local state, retain shared resources.
-/.kiro/*
+# /.kiro/*
 !/.kiro/skills/
 !/.kiro/skills/**
 !/.kiro/steering/
@@ -33,4 +32,4 @@ memories/
 !/.kiro/settings/mcp.json
 
 # Kiro workflow artifacts.
-/.agents/
+# /.agents/

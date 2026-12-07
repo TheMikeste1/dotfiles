@@ -2,40 +2,41 @@
 
 if [ "$ON_WSL" ]
 then
-function explorer() {
+  function explorer() {
     if ! pushd "$1" &>/dev/null; then
-        echo "Could not find directory \"$1\""
-        return
+      echo "Could not find directory \"$1\""
+      return
     fi
     /mnt/c/windows/explorer.exe .
     popd &>/dev/null || return
-}
+  }
 
-function git() {
+  function git() {
     if ! command -v wslpath >/dev/null || wslpath -w . | grep -q '\\wsl'; then
-        command git "$@"
+      command git "$@"
     else
-        echo "Windows path detected, using git.exe"
-        git.exe "$@"
+      echo "Windows path detected, using git.exe"
+      git.exe "$@"
     fi
-}
+  }
 
-# Open a folder as a Kiro WSL remote workspace.
-function kiro-wsl() {
-    local distro="${WSL_DISTRO_NAME:-Ubuntu}"
-    local target
-
-    target="$(realpath -m -- "${1:-.}")" || return 1
-
-    case "$target" in
-        /) ;;
-        *) target="${target%/}/" ;;
-    esac
-
-    ELECTRON_RUN_AS_NODE=1 \
-        "$WINDOWS_HOMEDIR/AppData/Local/Programs/Kiro/Kiro.exe" \
-        "$WINDOWS_USER_PROFILE/AppData/Local/Programs/Kiro/resources/app/out/cli.js" \
-        --remote "wsl+${distro}" \
-        "$target"
-}
+  # Kiro IDE — auto-detect install, launch with WSL remoting. Source: <https://github.com/rommelporras/kiro-config/blob/main/docs/setup/kiro-ide-wsl-setup.md>
+  _KIRO_EXE=$(find /mnt/c/Users/*/AppData/Local/Programs/Kiro/Kiro.exe 2>/dev/null | head -1)
+  if [ -n "$_KIRO_EXE" ]; then
+    kiro() {
+      local kiro_path="${_KIRO_EXE%/Kiro.exe}"
+      local cli
+      cli=$(wslpath -m "$kiro_path/resources/app/out/cli.js")
+      local target="${1:-.}"
+      if [ -d "$target" ]; then
+        target="$(cd "$target" && pwd)"
+        WSLENV="ELECTRON_RUN_AS_NODE/w:$WSLENV" ELECTRON_RUN_AS_NODE=1 \
+          "$_KIRO_EXE" "$cli" \
+          --folder-uri "vscode-remote://wsl+${WSL_DISTRO_NAME}${target}" &>/dev/null &
+      else
+        WSLENV="ELECTRON_RUN_AS_NODE/w:$WSLENV" ELECTRON_RUN_AS_NODE=1 \
+          "$_KIRO_EXE" "$cli" "$target" &>/dev/null &
+      fi
+    }
+  fi
 fi

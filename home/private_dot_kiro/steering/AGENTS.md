@@ -5,6 +5,7 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 ## General Decision Principles
 
 - **Zen of All Things:** Follow the Zen of Python in all things, regardless of task:
+
 > Beautiful is better than ugly.
 > Explicit is better than implicit.
 > Simple is better than complex.
@@ -23,6 +24,7 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 > Although never is often better than *right* now.
 > If the implementation is hard to explain, it's a bad idea.
 > If the implementation is easy to explain, it may be a good idea.
+
 - **Honest Organization:** Do not mask a lack of design with a generic folder name. If a group of functions is unrelated, they should not reside in the same container.
 - **Skilled Agents:** If there's a skill related to what you are doing, read it first to ensure you are following best practices and user preferences.
 - **Clarify Ambiguity:** When requirements, references, or repository observations conflict or leave an important decision uncertain, stop and ask the human to clarify before selecting an approach or making changes. State the conflicting facts and the decision needed; do not rely on the human noticing an unannounced assumption later.
@@ -55,3 +57,12 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 - **Test Behavior, Not Mechanics:** Add or update focused tests for new behavior and bug fixes. Do not add unnecessary tests for straightforward mechanical refactors. Design production code to be unit-testable.
 - **Separate Test Speeds:** Keep quick unit tests distinct from slow integration or system tests, using the language or build system's appropriate mechanism.
 - **Comments Must Matter:** Avoid narrated code and LLM-style over-commenting. Comments should convey non-obvious rationale or constraints, clarify difficult logic, cite authoritative manuals/ICDs, or provide useful usage examples.
+
+# Continuous Improvement
+
+Whenever you use a skill, steering, or workflow, pay attention to any inconsistencies/edge cases you encounter following its directions.
+When you encounter and edge case or inconsistency, create or add to a file in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md`.
+Placing it in the current project makes it easier to review and coalesce into improvements.
+Include information about the edge case, inconsistency, etc.
+If you find a better way to do something, or generally find ways to improve the item, also add to that file.
+Do this while you work instead of at the end-- you might not get the chance to add your thoughts before you get disconnected or stopped.

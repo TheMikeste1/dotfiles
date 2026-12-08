@@ -15,14 +15,21 @@ rules:
   - capability: shell
     effect: allow
     match:
+      - ": *"
       - /bin/ls *
       - /usr/bin/ctest *
+      - /usr/bin/find *
+      - /usr/bin/git *
+      - /usr/bin/grep *
       - /usr/bin/nl *
       - /usr/bin/python3 *
       - /usr/bin/readlink *
+      - /usr/bin/sort *
       - /usr/bin/stat *
+      - /usr/bin/wc *
       - awk *
       - base64 *
+      - bash -n *
       - cat *
       - clang-format *
       - clang-tidy *
@@ -41,6 +48,14 @@ rules:
       - diff *
       - dos2unix *
       - doxygen *
+      - dpkg-deb --contents *
+      - dpkg-deb --field *
+      - dpkg-deb --info *
+      - dpkg-deb --show *
+      - dpkg-deb -I *
+      - dpkg-deb -W *
+      - dpkg-deb -c *
+      - dpkg-deb -f *
       - echo *
       - env
       - exit *
@@ -48,6 +63,7 @@ rules:
       - find *
       - free *
       - gersemi *
+      - getent *
       - getent hosts *
       - git *
       - grep *
@@ -87,6 +103,7 @@ rules:
       - ss *
       - stat *
       - strings *
+      - systemd-analyze *
       - tail *
       - tar *
       - tee *
@@ -102,6 +119,7 @@ rules:
       - whence *
       - which *
       - wslpath *
+      - yapf *
   - capability: workflow
     effect: allow
     match:
@@ -114,3 +132,7 @@ rules:
     effect: allow
     match:
       - /tmp/**
+  - capability: subagent
+    effect: allow
+    match:
+      - "*"

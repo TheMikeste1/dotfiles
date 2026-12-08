@@ -10,6 +10,8 @@
 .nvim/
 .venv
 .vscode/
+.neoconf.json
+.neoconf.jsonc
 CMakeKits.json
 __cmake_systeminformation/
 compile_commands.json

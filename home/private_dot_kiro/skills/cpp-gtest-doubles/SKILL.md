@@ -18,10 +18,17 @@ Refer to the `test-double-principles` skill for guidance on which doubles to use
 
 ### 2. Dependency Injection
 
-- **Constructor Injection**: All dependencies for the Unit Under Test (UUT) must be passed via the constructor.
-- **Interface-Based**: Use abstract interfaces (pure virtual classes) for all injected dependencies to decouple the UUT from concrete implementations.
+- **Constructor Injection**: For a unit that owns behavior, pass externally controlled dependencies through its constructor when substituting the dependency isolates the behavior under test.
+- **Interface-Based**: Introduce an abstract interface only when a stable substitution boundary is needed by production design or focused tests; do not introduce one solely to test a concrete collaborator.
+- **Composition Roots**: Do not retrofit constructor injection or interfaces into `main`/startup composition merely for testability. Extract a narrowly named private assembly function or object, then test project-owned wiring at its immediate external boundary.
 
-### 3. Naming Discipline
+### 3. Boundary Selection
+
+- **Double the Immediate External Boundary**: Put a fake, stub, or mock at the closest hardware, operating-system, network, persistence, or remote-service dependency that the test does not intend to verify.
+- **Retain Relevant Production Dispatch**: When the behavior under test includes production routing, callback dispatch, validation, or state transitions, exercise that real path instead of directly invoking an internal handler.
+- **Do Not Recreate Unrelated Systems**: A focused test double must not emulate discovery, middleware routing, protocol stacks, or other collaborators that are outside the behavior being tested. Move that coverage to an integration test when the real boundary matters.
+
+### 4. Naming Discipline
 
 - **Casing**: All classes (Interfaces, Fakes, Mocks) must use `PascalCase`.
 - **Interface Naming**: Prefix with `I` (e.g., `ITelemetryService`).
@@ -29,7 +36,7 @@ Refer to the `test-double-principles` skill for guidance on which doubles to use
 - **Forbidden Terms**: The use of `Common`, `Utils`, `Helper`, or `Support` in test double filenames or class names is strictly prohibited.
 - **Header Naming**: Shared fakes must be in headers named exactly after the entity they fake (e.g., `FakeTelemetryService.hpp`).
 
-### 4. Placement & Scope
+### 5. Placement & Scope
 
 - **Local Fakes**: If a fake is only used by one test suite, implement it directly within the `.cpp` test file.
 - **Shared Fakes**: If a fake is used across multiple test suites, place it in a dedicated header/source pair in the test directory.
@@ -99,6 +106,8 @@ TEST(UutTest, ExecuteCallsEntityWithCorrectValue) {
 - [ ] Is the dependency injected via the constructor?
 - [ ] Does the UUT depend on an interface (`I...`) rather than a concrete class?
 - [ ] Is a handwritten Fake used instead of a Mock where interaction verification is unnecessary?
+- [ ] Is the test double placed at the immediate external boundary rather than reproducing unrelated infrastructure?
+- [ ] Does the test retain the real production dispatch needed to verify the requested behavior?
 - [ ] Are there any forbidden terms (`Helper`, `Utils`, etc.) in the names?
 - [ ] Are classes named using `PascalCase`?
 - [ ] Is the fake placed correctly (local vs. shared)?

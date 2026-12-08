@@ -7,7 +7,9 @@ description: Use when deciding between a dummy, stub, spy, mock, fake, or shadow
 
 ## Isolation and dependency injection
 
-The goal is to isolate the unit under test so failures identify the unit's logic rather than an unavailable or malfunctioning dependency. Inject dependencies through a constructor, setter, or interface instead of hard-coding them. Prefer abstractions over concrete dependencies.
+The goal is to isolate the unit under test so failures identify the unit's logic rather than an unavailable or malfunctioning dependency. For a unit that owns behavior, inject an externally controlled dependency through a constructor, setter, or existing interface when that substitution isolates the behavior under test. Prefer a stable abstraction only when production design or focused testing needs one; do not introduce an interface solely for a test.
+
+A composition root (for example, `main` and application startup assembly) legitimately constructs concrete dependencies. Do not retrofit dependency injection into that boundary purely for testability. Instead, extract a narrowly named private assembly seam and place a double only at the immediate external boundary required to observe project-owned wiring.
 
 ## Taxonomy
 

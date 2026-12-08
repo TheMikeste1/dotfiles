@@ -61,3 +61,8 @@ bin/
 
 # Installed Powers
 .kiro/powers/**
+
+.kiro/argv.json
+.kiro/tasks/**
+.kiro/spec-sessions/**
+.kiro/settings/session-response-indexing.json

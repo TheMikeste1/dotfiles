@@ -1,5 +1,5 @@
 ---
-description: Test agent: develops tests only, confined to test directories; can be invoked directly as an agent or as a subagent.
+description: "Test agent: develops tests only, confined to test directories; can be invoked directly as an agent or as a subagent."
 mode: subagent
 permissions:
   # --- Test-directory boundary: deny everything first, then allow specific test paths ---

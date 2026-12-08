@@ -1,5 +1,5 @@
 ---
-description: Upon being presented with an exploration goal, dives into a repository and attempts to accomplish the goal. The goal can be anything from how a framework works to where something is implemented.
+description: "Upon being presented with an exploration goal, dives into a repository and attempts to accomplish the goal. The goal can be anything from how a framework works to where something is implemented."
 mode: subagent
 permissions:
   - action: shell

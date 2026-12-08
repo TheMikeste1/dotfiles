@@ -1,5 +1,5 @@
 ---
-description: Documentation agent: writes and updates project documentation after a feature passes verification.
+description: "Documentation agent: writes and updates project documentation after a feature passes verification."
 mode: subagent
 permissions:
   # --- Documentation agent: can edit any file to add doc comments ---

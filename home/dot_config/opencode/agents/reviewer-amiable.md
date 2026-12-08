@@ -1,5 +1,5 @@
 ---
-description: Amiable review subagent: constructive, evidence-based reviewer that provides counter-tension to the antagonistic reviewer; capable of returning FAIL.
+description: "Amiable review subagent: constructive, evidence-based reviewer that provides counter-tension to the antagonistic reviewer; capable of returning FAIL."
 mode: subagent
 permissions:
   # --- Read-only reviewer: shell allowed for inspection (git status, diff, etc.) ---

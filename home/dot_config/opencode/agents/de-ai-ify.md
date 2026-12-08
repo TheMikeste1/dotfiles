@@ -1,5 +1,5 @@
 ---
-description: De-AI-ify subagent: checks implementation, tests, and documentation for simplicity, removes AI-generated patterns, and suggests parameterized tests.
+description: "De-AI-ify subagent: checks implementation, tests, and documentation for simplicity, removes AI-generated patterns, and suggests parameterized tests."
 mode: subagent
 permissions:
   # --- Read-only reviewer: shell allowed for inspection ---

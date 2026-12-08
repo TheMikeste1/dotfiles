@@ -1,5 +1,5 @@
 ---
-description: ...
+description: "..."
 mode: primary|subagent
 permission:
     ...: ...

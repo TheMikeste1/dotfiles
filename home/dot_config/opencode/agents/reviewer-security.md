@@ -1,5 +1,5 @@
 ---
-description: Security review subagent: focused review on authentication, input validation, secrets, and other security concerns.
+description: "Security review subagent: focused review on authentication, input validation, secrets, and other security concerns."
 mode: subagent
 permissions:
   # --- Read-only reviewer: shell allowed for inspection (git status, diff, etc.) ---

@@ -1,5 +1,5 @@
 ---
-description: Implementation agent: develops all non-test code; builds and runs tests but never writes or modifies test files in any test directory.
+description: "Implementation agent: develops all non-test code; builds and runs tests but never writes or modifies test files in any test directory."
 mode: subagent
 permissions:
   # --- Test-directory boundary (deny first, before the broad allow) ---

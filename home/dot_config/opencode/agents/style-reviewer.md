@@ -1,5 +1,5 @@
 ---
-description: Style review subagent: checks code style, formatting, and conventions of changes; does not fix style itself.
+description: "Style review subagent: checks code style, formatting, and conventions of changes; does not fix style itself."
 mode: subagent
 permissions:
   # --- Read-only reviewer: shell allowed for running linters/formatters ---

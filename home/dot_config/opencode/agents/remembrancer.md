@@ -1,5 +1,5 @@
 ---
-description: Extracts knowledge and lessons learned from the user, recording them in the current project.
+description: "Extracts knowledge and lessons learned from the user, recording them in the current project."
 mode: primary
 permissions:
   - action: shell

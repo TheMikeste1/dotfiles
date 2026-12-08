@@ -1,5 +1,5 @@
 ---
-description: Antagonistic review subagent: harsh, skeptical reviewer that tries to find flaws, edge cases, and failure modes; every finding must be evidence-backed.
+description: "Antagonistic review subagent: harsh, skeptical reviewer that tries to find flaws, edge cases, and failure modes; every finding must be evidence-backed."
 mode: subagent
 permissions:
   # --- Read-only reviewer: shell allowed for inspection (git status, diff, etc.) ---

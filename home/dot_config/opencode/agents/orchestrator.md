@@ -1,5 +1,5 @@
 ---
-description: Orchestrator agent: coordinates implementation, testing, and review via subagents in a Build -> Test -> Verify loop; does no implementation work itself.
+description: "Orchestrator agent: coordinates implementation, testing, and review via subagents in a Build -> Test -> Verify loop; does no implementation work itself."
 mode: primary
 permissions:
   # --- No implementation work: no edit or write ---

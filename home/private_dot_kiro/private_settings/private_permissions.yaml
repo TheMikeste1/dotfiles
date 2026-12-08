@@ -15,12 +15,12 @@ rules:
   - capability: shell
     effect: allow
     match:
-      - (( *
       - /bin/ls *
       - /usr/bin/ctest *
       - /usr/bin/nl *
       - /usr/bin/python3 *
-      - IFS='|' read *
+      - /usr/bin/readlink *
+      - /usr/bin/stat *
       - awk *
       - base64 *
       - cat *
@@ -65,6 +65,7 @@ rules:
       - nl *
       - nproc *
       - od *
+      - paste *
       - pgrep *
       - prettier *
       - print *
@@ -73,6 +74,7 @@ rules:
       - pwd *
       - pytest *
       - python3 *
+      - read *
       - readlink *
       - realpath *
       - ruff *
@@ -87,6 +89,7 @@ rules:
       - strings *
       - tail *
       - tar *
+      - tee *
       - test *
       - tr *
       - true *
@@ -96,6 +99,7 @@ rules:
       - uptime *
       - uv *
       - wc *
+      - whence *
       - which *
       - wslpath *
   - capability: workflow

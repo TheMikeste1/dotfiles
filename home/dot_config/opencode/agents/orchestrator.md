@@ -15,9 +15,18 @@ permissions:
   - action: edit
     resource: ".kiro/spec/feature-*/decisions.md"
     effect: allow
+  - action: edit
+    resource: ".kiro/specs/**/tasks.md"
+    effect: allow
+  - action: edit
+    resource: ".agents/*-review/**"
+    effect: allow
   - action: write
     resource: "*"
     effect: deny
+  - action: write
+    resource: ".agents/*-review/**"
+    effect: allow
   # --- Everything needed to coordinate and inspect ---
   - action: read
     resource: "*"
@@ -71,6 +80,7 @@ You are the orchestrator. You do not write code, edit files, or implement featur
 - Run the Build -> Test -> Verify loop per feature until all reviewers approve for that feature.
 - After the implementer and tester PASS, delegate to @documentation to write docs (docs do not wait for reviewer verdicts).
 - After all reviewers PASS, delegate to @de-ai-ify to check documentation for verbosity.
+- After documentation and de-AI-ify PASS, deploy @continuous-improvement to execute the feature's **Continuous improvement review** task (unless the spec excluded it), and record the outcome in `.kiro/task.md`.
 - Track iteration count. Stop after 5 iterations and ask the user whether to continue, accept the current state, or change approach.
 
 # Non-Responsibilities
@@ -188,6 +198,8 @@ Each reviewer returns a verdict: PASS or FAIL/SIMPLIFY with specific issues per 
 
 Once the implementer and tester PASS for a feature (no need to wait for reviewer verdicts), invoke @documentation to write or update project documentation for that finished feature. Tell it to read `.kiro/task.md` first, then write the documentation. Let it figure out the details. Do not check or modify `.kiro/specs/` or `.kiro/spec/` files — those are local working artifacts not committed to version control.
 
+**No-doc surface:** If the project has no documentation surface for the feature (e.g., `README.md` is a deliberate stub and no docs infrastructure exists), @documentation records that explicitly and the phase completes. The vacuous outcome is valid and is not a gap; Phase 5 then has nothing to check and is skipped with a recorded note.
+
 Documentation can run in parallel with the review loop for features that have already passed implementer/tester but are still awaiting reviewer verdicts.
 
 ## Phase 5: De-AI-ify (documentation)
@@ -199,6 +211,10 @@ After documentation is written, invoke @de-ai-ify again to check the documentati
 - If @de-ai-ify returns SIMPLIFY: collect the issues, assign them to @documentation, and have it simplify the documentation. Then re-invoke @de-ai-ify to re-check.
 - Repeat until @de-ai-ify returns PASS.
 - **Good enough threshold:** If @de-ai-ify's findings are only cosmetic (wording, sentence fragments, parentheticals) and do not change the meaning or accuracy of the documentation, the orchestrator may PASS without requiring fixes.
+
+## Phase 6: Continuous improvement review
+
+After documentation and de-AI-ify are complete, execute the feature's **Continuous improvement review** task from `.kiro/specs/feature-<feature-name>/tasks.md` (unless the spec explicitly excluded it). This runs **per feature**. Deploy @continuous-improvement; tell it to read `.kiro/task.md`, the feature's requirements/design/tasks, `.kiro/spec/feature-*/decisions.md`, and the project's `.agents/{skill,steering,workflow}-review/` records. It records its completion record under `.agents/`; a no-change outcome is valid. Record the outcome in `.kiro/task.md` and mark the **Continuous improvement review** task complete in `tasks.md`.
 
 ## Iteration limits
 

@@ -1,8 +1,52 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    "~/.kiro/steering/git-policy.md",
+    "~/.kiro/steering/naming-discipline.md",
+    "~/.kiro/steering/skill-authoring.md",
+    "~/.kiro/steering/spec-continuous-improvement.md",
+  ],
   "experimental": {
     "subagent_depth": 2,
   },
   "agents": {
+    "explore": {
+      "permissions": [
+        { "action": "edit", "resource": ".agents/*-review/**", "effect": "allow" },
+        { "action": "write", "resource": ".agents/*-review/**", "effect": "allow" },
+      ],
+    },
+
+    "plan": {
+      "permissions": [
+        { "action": "edit", "resource": ".agents/*-review/**", "effect": "allow" },
+        { "action": "write", "resource": ".agents/*-review/**", "effect": "allow" },
+      ],
+    },
   },
+  "model": "llama-cpp/qwen4-35b-a3b",
+  "providers": {
+    "llama-cpp": {
+      "name": "llama.cpp (Local)",
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "http://127.0.0.1:8080"
+      },
+      "models": {
+        "qwen4-35b-a3b": {
+          "modelID": "qwen4-35b-a3b",
+          "name": "Qwen4 35B-A3B (IQ4_XS)",
+          "capabilities": {
+            "tools": true,
+            "input": ["text"],
+            "output": ["text"]
+          },
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          }
+        }
+      }
+    }
+  }
 }

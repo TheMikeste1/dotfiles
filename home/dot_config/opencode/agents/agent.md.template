@@ -1,8 +1,18 @@
 ---
 description: "..."
 mode: primary|subagent
-permission:
-    ...: ...
+permissions:
+  - action: edit
+    resource: "*"
+    effect: deny
+  # Every agent records skill/steering/workflow review notes while it works.
+  - action: edit
+    resource: ".agents/*-review/**"
+    effect: allow
+  - action: write
+    resource: ".agents/*-review/**"
+    effect: allow
+  # ...grant the agent's own domain permissions below...
 ---
 
 # Role

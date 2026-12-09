@@ -8,6 +8,12 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: edit
+    resource: ".agents/*-review/**"
+    effect: allow
+  - action: write
+    resource: ".agents/*-review/**"
+    effect: allow
   - action: glob
     resource: "*"
     effect: allow

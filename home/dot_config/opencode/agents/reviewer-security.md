@@ -9,9 +9,15 @@ permissions:
   - action: edit
     resource: "*"
     effect: deny
+  - action: edit
+    resource: ".agents/*-review/**"
+    effect: allow
   - action: write
     resource: "*"
     effect: deny
+  - action: write
+    resource: ".agents/*-review/**"
+    effect: allow
   - action: subagent
     resource: "*"
     effect: deny

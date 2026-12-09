@@ -24,6 +24,12 @@ permissions:
   - action: edit
     resource: "__test__/**"
     effect: allow
+  - action: edit
+    resource: ".agents/*-review/**"
+    effect: allow
+  - action: write
+    resource: ".agents/*-review/**"
+    effect: allow
   # --- Needed to build and run tests ---
   - action: shell
     resource: "*"

@@ -58,32 +58,11 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 - **Separate Test Speeds:** Keep quick unit tests distinct from slow integration or system tests, using the language or build system's appropriate mechanism.
 - **Comments Must Matter:** Avoid narrated code and LLM-style over-commenting. Comments should convey non-obvious rationale or constraints, clarify difficult logic, cite authoritative manuals/ICDs, or provide useful usage examples.
 
-## Naming Discipline: The Rejection of Generic Containers
+# Continuous Improvement
 
-Generic naming is a symptom of intellectual lethargy. The use of "catch-all" terms is strictly forbidden as they obscure the purpose of the code and invite architectural decay.
-
-### 1. The Forbidden Terms
-
-The following terms are banned when used as suffixes or names for classes, modules, or files:
-
-- `Helper`
-- `Utils` / `Utility`
-- `Common`
-- `Support`
-- `Assistant`
-
-### 2. The Placement Rubric
-
-When creating or refactoring utility functions, apply the following logic to determine their home:
-
-| Scenario | Action | Rationale |
-| :--- | :--- | :--- |
-| **Single-Entity Use** | Absorb into the primary entity. | Avoids unnecessary fragmentation. |
-| **Module-Specific** | Implement as a standalone, private function within the module. | Keeps implementation details local and hidden. |
-| **Shared across domains** | Place in a module named after the **specific domain** (e.g., `string_manipulation`, `coordinate_conversion`). | Provides an honest "drawer" for the logic. |
-
-### 3. Validation Principles
-
-- **Describe the "What," not the "Role":** A name should describe what the code does or the domain it serves, not that it "helps" another component.
-- **Cognitive Load > File Count:** The overhead of creating multiple small, precisely named files is negligible compared to the cost of searching through a generic `Common` wasteland.
-- **PR as the Crucible:** Imprecision during prototyping is acceptable, but all generic naming must be purged before the Peer Review (PR) phase.
+Whenever you use a skill, steering, or workflow, pay attention to any inconsistencies/edge cases you encounter following its directions.
+When you encounter and edge case or inconsistency, create or add to a file in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md`.
+Placing it in the current project makes it easier to review and coalesce into improvements.
+Include information about the edge case, inconsistency, etc.
+If you find a better way to do something, or generally find ways to improve the item, also add to that file.
+Do this while you work instead of at the end-- you might not get the chance to add your thoughts before you get disconnected or stopped.

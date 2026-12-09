@@ -6,11 +6,8 @@ rules:
   - capability: shell
     effect: ask
     match:
-      - git commit
       - git commit *
-      - git push
       - git push *
-      - git reset
       - git reset *
   - capability: shell
     effect: allow
@@ -57,7 +54,7 @@ rules:
       - dpkg-deb -c *
       - dpkg-deb -f *
       - echo *
-      - env
+      - env *
       - exit *
       - file *
       - find *

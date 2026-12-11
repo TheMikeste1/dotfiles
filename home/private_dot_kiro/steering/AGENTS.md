@@ -47,6 +47,9 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 When the human makes a decision, saving it to a `<current-project>/.agents/human-decisions.md`.
 This will help other agents to understand the human's decisions, as well as help the human review what they've done.
 Include in this documents alternative implementation ideas with reasons they were rejected and the accepted one was accepted.
+Include ONLY explicit human-made decisions. When possible, include direct quotes with context explaining the rationale.
+Do NOT include your own decisions here: only the human's.
+They will be used by the human to help explain decisions made in the pull request.
 
 ### Implementation principles
 

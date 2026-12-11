@@ -12,18 +12,31 @@ rules:
   - capability: shell
     effect: allow
     match:
+      - "*=$?"
       - ": *"
+      - /bin/cp *
+      - /bin/echo *
+      - /bin/grep *
       - /bin/ls *
+      - /bin/mkdir *
+      - /bin/printf *
+      - /bin/ps *
+      - /usr/bin/cmake *
       - /usr/bin/ctest *
+      - /usr/bin/env *
       - /usr/bin/find *
       - /usr/bin/git *
       - /usr/bin/grep *
+      - /usr/bin/head *
       - /usr/bin/nl *
       - /usr/bin/python3 *
       - /usr/bin/readlink *
       - /usr/bin/sort *
       - /usr/bin/stat *
+      - /usr/bin/tail *
+      - /usr/bin/tee *
       - /usr/bin/wc *
+      - /usr/local/bin/cmake *
       - awk *
       - base64 *
       - bash -n *
@@ -53,6 +66,7 @@ rules:
       - dpkg-deb -W *
       - dpkg-deb -c *
       - dpkg-deb -f *
+      - du *
       - echo *
       - env *
       - exit *
@@ -65,9 +79,11 @@ rules:
       - git *
       - grep *
       - head *
+      - id *
       - ip *
       - journalctl *
       - jq *
+      - kiro-cli chat --list-sessions
       - ldd *
       - lefthook *
       - locale *
@@ -79,11 +95,13 @@ rules:
       - nproc *
       - od *
       - paste *
+      - pdftotext *
       - pgrep *
       - prettier *
       - print *
       - printf *
       - ps *
+      - pstree *
       - pwd *
       - pytest *
       - python3 *
@@ -107,6 +125,7 @@ rules:
       - test *
       - tr *
       - true *
+      - type *
       - uname *
       - uncrustify *
       - uniq *

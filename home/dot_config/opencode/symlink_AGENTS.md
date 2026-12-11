@@ -1,0 +1,1 @@
+../../.kiro/steering/AGENTS.md

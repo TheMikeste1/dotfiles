@@ -60,9 +60,18 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 
 # Continuous Improvement
 
-Whenever you use a skill, steering, or workflow, pay attention to any inconsistencies/edge cases you encounter following its directions.
-When you encounter and edge case or inconsistency, create or add to a file in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md`.
-Placing it in the current project makes it easier to review and coalesce into improvements.
-Include information about the edge case, inconsistency, etc.
-If you find a better way to do something, or generally find ways to improve the item, also add to that file.
-Do this while you work instead of at the end-- you might not get the chance to add your thoughts before you get disconnected or stopped.
+Capture friction while you work, not from memory at the end. Append one line to `<current-project>/.agents/friction.log` as soon as any of these happens:
+
+- a command or test fails, or you retry the same action;
+- you ask the human a question, or they correct you;
+- a task is marked blocked or needs clarification;
+- you re-read the same instruction or file more than once;
+- a validation result surprises you (passes when you expected failure, or the reverse).
+
+Format: `[task-id] <event> -> <why it cost time> -> <skill|steering|workflow>:<name> -> <file:line or command>`. Example: `[T4] build failed twice -> steering did not say how to enable sanitizers -> steering:cpp-writing-style -> CMakeLists.txt:88`
+
+When an entry is clearly actionable, also record it in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md` with the edge case, the evidence, and a suggested improvement. The log is for raw capture; the review records are for coalescing.
+
+If retries, blocked tasks, or corrections happened but the log is empty, treat that as a capture gap rather than a clean run.
+
+Do this immediately-- you may be disconnected before you get a chance to summarize.

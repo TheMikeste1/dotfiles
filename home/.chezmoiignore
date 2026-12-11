@@ -57,6 +57,8 @@ bin/
 .kiro/agents/.kirocrew-agents.lock
 .kiro/agents/kirocrew.lock
 .kiro/agents/kirocrew*.json
+.kiro/crew-venv/
+.kiro/crew*
 .kiro/agents/agent_config.json.example
 
 # Installed Powers
@@ -66,3 +68,5 @@ bin/
 .kiro/tasks/**
 .kiro/spec-sessions/**
 .kiro/settings/session-response-indexing.json
+
+.kiro/extensions/

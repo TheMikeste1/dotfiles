@@ -44,6 +44,10 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 - **Escalate Ambiguity Directly:** Make ordinary, trivial assumptions. When ambiguity affects a meaningful decision, state the decision explicitly, offer a recommendation and alternatives when useful, and wait for an answer. Never assume an unannounced proposal will be noticed.
 - **Proportionate Updates:** Scale progress updates to task risk and duration. Surface decisions and blockers immediately; otherwise report only meaningful milestones and finish with relevant validation.
 
+When the human makes a decision, saving it to a `<current-project>/.agents/human-decisions.md`.
+This will help other agents to understand the human's decisions, as well as help the human review what they've done.
+Include in this documents alternative implementation ideas with reasons they were rejected and the accepted one was accepted.
+
 ### Implementation principles
 
 - **Modernize Deliberately:** Incrementally modernize code the human owns while fixing or extending it. Respect legacy or external code the human does not own unless directed otherwise.

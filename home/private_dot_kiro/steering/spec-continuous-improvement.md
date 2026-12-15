@@ -1,12 +1,13 @@
 ---
 inclusion: auto
 name: spec-continuous-improvement
-description: Apply when creating or revising a Kiro implementation spec with requirements, design, or tasks.
+description: Apply when creating or revising a Kiro implementation spec with requirements, design, or tasks, or executing the continuous improvement task.
 ---
 
 # Continuous Improvement for Implementation Specs
 
 When creating or revising an implementation spec, add a final, dependency-last task named **Continuous improvement review** unless the human explicitly excludes it. Place it after implementation, validation, and any checkpoint/review tasks; it is not a substitute for validating the feature itself.
+Name this steering file to ensure the implementers of the task understand their job.
 
 The task must require the executor to:
 
@@ -23,7 +24,10 @@ The task must require the executor to:
 6. Prefer a small update to an existing artifact over a new skill, steering rule, or workflow. Record deliberate no-change, duplicate, speculative, or deferred candidates.
 7. Check recurrence and adoption: search prior `.agents/continuous-improvement/` records for the same lesson and note whether the previous spec's accepted improvements were applied. The same lesson in two or more specs is the signal to promote task-specific -> repository -> global.
 8. Keep project conventions in project-scoped guidance. Do not promote a single project's names, paths, services, tools, or architecture into personal/global guidance without representative evidence.
-9. Use `kiro-session-retrospective` to fill gaps that the artifacts above do not explain, and validate retrospective claims against final artifacts before accepting them. Ask the human which sessions to use. Do not retrospect a session without approval.
+9. Always use `skill::kiro-session-retrospective` for every continuous-improvement review, including when the final artifacts appear complete. The skill must discover available candidate sessions and reconcile them with task history before the human approves one complete session set. Validate retrospective claims against final artifacts before accepting them. If approval is not provided, record the unavailable retrospective and its resulting evidence gap rather than treating the retrospective as completed.
+10. Before selecting a candidate's destination, verify that the intended skill, steering, or workflow source is editable. If the target is built in, immutable, or unavailable, record that constraint and propose the narrowest appropriately scoped guidance workaround rather than leaving an actionable improvement indefinitely unimplemented.
+11. When final code differs from task or design wording, first trace the relevant API, lifecycle, and cleanup behavior. Record the mismatch, then classify it as either a demonstrated behavior defect or a task/design alignment issue. Do not dismiss an explicit requirement solely because the implementation appears safe; ask the human to decide whether an intentional difference requires documentation alignment.
+12. Before marking the CI task complete, implement or defer every accepted candidate, update the outcome record with its final disposition, and validate every modified guidance artifact. Do not mark the task complete while accepted follow-through remains pending.
 
 Write the outcome to `<current-project>/.agents/continuous-improvement/<spec-name>.md`:
 
@@ -48,4 +52,4 @@ The spec task should name the expected review artifacts and state that a no-chan
 
 ## Completion criteria
 
-The continuous-improvement task is complete when every question above has been answered, every candidate has a disposition with rationale, and the record names the evidence reviewed. A no-change outcome is valid only after that work. An empty `.agents/friction.log` when the task history shows retries, blocked tasks, or human corrections is a capture gap to record, not a clean run. Any skill, steering, or workflow update must be validated according to its own guidance; otherwise, record the validation gap.
+The continuous-improvement task is complete only when every question above has been answered; every candidate has a final, evidence-backed disposition; each accepted candidate has been implemented or explicitly deferred; the outcome record reflects those results; and every changed guidance artifact has been validated. A no-change outcome is valid only after that work. An empty `.agents/friction.log` when the task history shows retries, blocked tasks, or human corrections is a capture gap to record, not a clean run. Any skill, steering, or workflow update must be validated according to its own guidance; otherwise, record the validation gap.

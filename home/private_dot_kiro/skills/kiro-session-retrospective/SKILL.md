@@ -14,32 +14,29 @@ Use it only to fill gaps that task history, `.agents/friction.log`, review recor
 
 ## Establish the collection boundary
 
-Before contacting a session, obtain the user’s approval for the session IDs and the retrospective purpose. Identify:
+Before seeking approval or contacting a session, establish the complete candidate-session set:
 
-- the completed task, feature, or review being examined;
-- the session IDs and the work each session performed;
-- the final artifacts and validation results that can verify claims; and
-- the intended destinations for accepted lessons, such as a skill review or workflow review record.
+1. Verify the session-list command against the installed CLI with `kiro-cli chat --help`, then list saved sessions with `kiro-cli chat --list-sessions`; record the actual command if it differs.
+2. Reconcile that session list with task-status history and execution metadata. Include distinct specification, implementation, validation, and review sessions that contributed to the completed work; exclude unrelated sessions.
+3. Identify the completed task, feature, or review being examined; the work each candidate session performed; the final artifacts and validation results that can verify claims; and the intended destinations for accepted lessons.
 
-Present the session list, purpose, and expected output in one message and ask for a single approval covering all of it, rather than asking per session.
+Present the complete session list, purpose, and expected output in one message and ask for a single approval covering every session. Do not query a session that was not part of the approved set.
 
 Do not query unrelated sessions, delete sessions, or use a retrospective prompt to resume implementation work.
 
 ## Request a no-tools retrospective
-
-List candidate sessions with:
-
-```sh
-kiro-cli chat --list-sessions
-```
-
-Verify the subcommand against the installed CLI (`kiro-cli chat --help`); record the actual command if it differs.
 
 For each user-approved, available session, submit one concise prompt through `kiro-cli` in non-interactive, no-tools mode. Query sessions sequentially unless the user explicitly accepts concurrent session activity.
 
 ```sh
 kiro-cli chat --resume-id <session-id> --no-interactive --trust-tools= --output-format text "<contents of references/retrospective-prompt.md>"
 ```
+
+### Interpret session-query output
+
+Ignore CLI banners and informational lines. The usable response is a numbered list of zero to five observations. Each observation must identify **Friction**, **Evidence**, **Candidate improvement**, **Scope**, and **Recurrence**, as requested by `references/retrospective-prompt.md`. A shorter response is valid only when it explicitly reports fewer supported observations or none.
+
+Some `kiro-cli` session queries may print an `INVALID_MODEL_ID` diagnostic before the session's numbered response, even when the command exits successfully. Do not treat that diagnostic as the retrospective itself. When a complete response follows it, retain the response, record the diagnostic as a collection caveat, and validate every observation against final artifacts. Do not retry solely to remove the diagnostic. When no response in the required form follows, record the session as unavailable; do not retry a model, ownership, region, or session-messaging error without a material change.
 
 NOTE: Sometimes if the user has Kiro IDE open, it will prevent `kiro-cli` from opening the session, even if the session is not currently active.
 In this case, have the user close Kiro IDE and resume this chat from command line.

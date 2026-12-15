@@ -47,9 +47,16 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 When the human makes a decision, saving it to a `<current-project>/.agents/human-decisions.md`.
 This will help other agents to understand the human's decisions, as well as help the human review what they've done.
 Include in this documents alternative implementation ideas with reasons they were rejected and the accepted one was accepted.
+Only include alternatives directly discussed with the human-- don't imply decisions and alternatives that weren't actually considered by the human.
 Include ONLY explicit human-made decisions. When possible, include direct quotes with context explaining the rationale.
 Do NOT include your own decisions here: only the human's.
 They will be used by the human to help explain decisions made in the pull request.
+
+Check off subtasks as you go (or at least once the main task is completed).
+
+### Requirements principles
+
+- **Don't over-define** Requirements say "what" to build, not "how" to build it.
 
 ### Implementation principles
 
@@ -65,6 +72,12 @@ They will be used by the human to help explain decisions made in the pull reques
 - **Separate Test Speeds:** Keep quick unit tests distinct from slow integration or system tests, using the language or build system's appropriate mechanism.
 - **Comments Must Matter:** Avoid narrated code and LLM-style over-commenting. Comments should convey non-obvious rationale or constraints, clarify difficult logic, cite authoritative manuals/ICDs, or provide useful usage examples.
 
+## Artifact and Evidence Retention
+
+- Treat build, cache, temporary, and generated-output directories as ephemeral. They may be removed, regenerated, or replaced at any time; do not use them as the only durable location for task artifacts or evidence.
+- Preserve durable deliverables, validation evidence, and decision-relevant records in a non-ephemeral location selected for the work, such as an approved specification record, task record, or CI artifact store. Keep the location appropriate to the work's scope.
+- A durable validation record must identify the commands run, exit status, relevant configuration, observed artifact paths or names, and unavailable checks. It may reference ephemeral outputs, but must not rely on their continued existence or copy generated binaries merely to preserve evidence.
+
 # Continuous Improvement
 
 Capture friction while you work, not from memory at the end. Append one line to `<current-project>/.agents/friction.log` as soon as any of these happens:
@@ -77,8 +90,10 @@ Capture friction while you work, not from memory at the end. Append one line to 
 
 Format: `[task-id] <event> -> <why it cost time> -> <skill|steering|workflow>:<name> -> <file:line or command>`. Example: `[T4] build failed twice -> steering did not say how to enable sanitizers -> steering:cpp-writing-style -> CMakeLists.txt:88`
 
+Create the `.agents` directory if it does not already exist.
 When an entry is clearly actionable, also record it in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md` with the edge case, the evidence, and a suggested improvement. The log is for raw capture; the review records are for coalescing.
 
 If retries, blocked tasks, or corrections happened but the log is empty, treat that as a capture gap rather than a clean run.
 
+Do this even outside the Continuous Improvement task so the reports can be distilled in the CI task.
 Do this immediately-- you may be disconnected before you get a chance to summarize.

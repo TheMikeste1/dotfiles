@@ -21,8 +21,18 @@ rules:
       - /bin/mkdir *
       - /bin/printf *
       - /bin/ps *
+      - /usr/bin/bash -n *
       - /usr/bin/cmake *
       - /usr/bin/ctest *
+      - /usr/bin/dpkg-deb --contents *
+      - /usr/bin/dpkg-deb --field *
+      - /usr/bin/dpkg-deb --info *
+      - /usr/bin/dpkg-deb --show *
+      - /usr/bin/dpkg-deb --version
+      - /usr/bin/dpkg-deb -I *
+      - /usr/bin/dpkg-deb -W *
+      - /usr/bin/dpkg-deb -c *
+      - /usr/bin/dpkg-deb -f *
       - /usr/bin/env *
       - /usr/bin/find *
       - /usr/bin/git *
@@ -31,12 +41,16 @@ rules:
       - /usr/bin/nl *
       - /usr/bin/python3 *
       - /usr/bin/readlink *
+      - /usr/bin/sed *
+      - /usr/bin/sha256sum *
       - /usr/bin/sort *
       - /usr/bin/stat *
+      - /usr/bin/strings *
       - /usr/bin/tail *
       - /usr/bin/tee *
       - /usr/bin/wc *
       - /usr/local/bin/cmake *
+      - IFS= read *
       - awk *
       - base64 *
       - bash -n *
@@ -48,6 +62,7 @@ rules:
       - cmake-format *
       - cmake-lint *
       - cmp *
+      - comm *
       - command -v *
       - command ls *
       - continue *
@@ -62,6 +77,7 @@ rules:
       - dpkg-deb --field *
       - dpkg-deb --info *
       - dpkg-deb --show *
+      - dpkg-deb --version
       - dpkg-deb -I *
       - dpkg-deb -W *
       - dpkg-deb -c *
@@ -83,7 +99,9 @@ rules:
       - ip *
       - journalctl *
       - jq *
+      - kiro-cli chat --help
       - kiro-cli chat --list-sessions
+      - kiro-cli chat --list-sessions *
       - ldd *
       - lefthook *
       - locale *
@@ -97,6 +115,7 @@ rules:
       - paste *
       - pdftotext *
       - pgrep *
+      - pkg-config *
       - prettier *
       - print *
       - printf *
@@ -135,6 +154,7 @@ rules:
       - whence *
       - which *
       - wslpath *
+      - xargs *
       - yapf *
   - capability: workflow
     effect: allow
@@ -148,6 +168,8 @@ rules:
     effect: allow
     match:
       - /tmp/**
+      - .agents/friction.log
+      - .agents/human-decisions.md
   - capability: subagent
     effect: allow
     match:

@@ -25,6 +25,7 @@ rules:
       - /usr/bin/cmake *
       - /usr/bin/ctest *
       - /usr/bin/dpkg-deb --contents *
+      - /usr/bin/dpkg-deb --ctrl-tarfile *
       - /usr/bin/dpkg-deb --field *
       - /usr/bin/dpkg-deb --info *
       - /usr/bin/dpkg-deb --show *
@@ -54,9 +55,12 @@ rules:
       - awk *
       - base64 *
       - bash -n *
+      - c++ * -fsyntax-only *
       - cat *
+      - clang++ * -fsyntax-only *
       - clang-format *
       - clang-tidy *
+      - clang-tidy-* *
       - clangd *
       - cmake *
       - cmake-format *
@@ -64,6 +68,7 @@ rules:
       - cmp *
       - comm *
       - command -v *
+      - command clang-format *
       - command ls *
       - continue *
       - cpack *
@@ -74,6 +79,7 @@ rules:
       - dos2unix *
       - doxygen *
       - dpkg-deb --contents *
+      - dpkg-deb --ctrl-tarfile *
       - dpkg-deb --field *
       - dpkg-deb --info *
       - dpkg-deb --show *
@@ -127,6 +133,7 @@ rules:
       - read *
       - readlink *
       - realpath *
+      - rg *
       - ruff *
       - sed *
       - set *

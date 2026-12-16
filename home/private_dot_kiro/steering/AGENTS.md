@@ -77,6 +77,7 @@ Check off subtasks as you go (or at least once the main task is completed).
 - Treat build, cache, temporary, and generated-output directories as ephemeral. They may be removed, regenerated, or replaced at any time; do not use them as the only durable location for task artifacts or evidence.
 - Preserve durable deliverables, validation evidence, and decision-relevant records in a non-ephemeral location selected for the work, such as an approved specification record, task record, or CI artifact store. Keep the location appropriate to the work's scope.
 - A durable validation record must identify the commands run, exit status, relevant configuration, observed artifact paths or names, and unavailable checks. It may reference ephemeral outputs, but must not rely on their continued existence or copy generated binaries merely to preserve evidence.
+- Do not pollute the main codebase with artifacts-- unless your artifact should be part of the main codebase, keep your artifacts in `.agents/` or `.kiro/`.
 
 # Continuous Improvement
 
@@ -91,6 +92,7 @@ Capture friction while you work, not from memory at the end. Append one line to 
 Format: `[task-id] <event> -> <why it cost time> -> <skill|steering|workflow>:<name> -> <file:line or command>`. Example: `[T4] build failed twice -> steering did not say how to enable sanitizers -> steering:cpp-writing-style -> CMakeLists.txt:88`
 
 Create the `.agents` directory if it does not already exist.
+Prefer to append to `friction.log` instead of writing.
 When an entry is clearly actionable, also record it in `<current-project>/.agents/{skill,steering,workflow}-review/<{skill,steering,workflow}-name>.md` with the edge case, the evidence, and a suggested improvement. The log is for raw capture; the review records are for coalescing.
 
 If retries, blocked tasks, or corrections happened but the log is empty, treat that as a capture gap rather than a clean run.

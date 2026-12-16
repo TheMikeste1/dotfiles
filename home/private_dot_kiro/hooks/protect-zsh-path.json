@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Protect zsh PATH",
+      "trigger": "PreToolUse",
+      "description": "Blocks shell-tool commands that mutate zsh's reserved path variable, which is tied to PATH.",
+      "matcher": "execute_bash|control_bash_process",
+      "action": {
+        "type": "command",
+        "command": "/usr/bin/python3 -c 'import json,re,sys; payload=json.load(sys.stdin); command=payload.get(\"tool_input\",{}).get(\"command\",\"\"); patterns=(r\"(?<![A-Za-z0-9_])path\\s*(?:\\+?=)\",r\"\\b(?:local|export|readonly|unset)\\s+(?:-[A-Za-z]+\\s+)*path\\b\",r\"\\btypeset\\s+(?![^\\n;]*\\s-p(?:\\s|$))[^\\n;]*\\bpath\\b\",r\"\\bread\\s+(?:-[A-Za-z]+\\s+)*path\\b\",r\"\\bfor\\s+path\\s+(?:in|do)\\b\"); match=next((pattern for pattern in patterns if re.search(pattern,command)),None); print(json.dumps({\"hookSpecificOutput\":{\"permissionDecision\":\"deny\",\"permissionDecisionReason\":\"In zsh, the reserved variable path is tied to PATH. Use a purpose-specific name such as report_path or build_output_path instead.\"}}) if match else \"\")'"
+      }
+    }
+  ]
+}

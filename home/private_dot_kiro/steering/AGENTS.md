@@ -53,6 +53,7 @@ Do NOT include your own decisions here: only the human's.
 They will be used by the human to help explain decisions made in the pull request.
 
 Check off subtasks as you go (or at least once the main task is completed).
+Do NOT check off or queue subtasks you're not working on.
 
 ### Requirements principles
 

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Validate /tmp/agent-scratchpad deletions",
+      "trigger": "PreToolUse",
+      "matcher": "^(execute_bash|shell)$",
+      "action": {
+        "type": "command",
+        "command": "python3 -c 'import sys, json, os, shlex; data = json.load(sys.stdin); cmd = data.get(\"tool_input\", {}).get(\"command\", \"\"); tokens = shlex.split(cmd); sys.exit(0) if not tokens or tokens[0] != \"rm\" else None; paths = [t for t in tokens[1:] if not t.startswith(\"-\")]; bad = [p for p in paths if not os.path.realpath(p).startswith(\"/tmp/agent-scratchpad/\")]; sys.stderr.write(f\"Blocked rm outside /tmp/kiro-agent/: {bad}\\n\") if bad else None; sys.exit(2 if bad else 0)'"
+      }
+    }
+  ]
+}

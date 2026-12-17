@@ -1,172 +1,20 @@
+policies:
+  - dev-shell
+
 rules:
   - capability: skill
     effect: allow
     match:
       - "*"
-  - capability: shell
-    effect: ask
-    match:
-      - git commit *
-      - git push *
-      - git reset *
-  - capability: shell
+  - capability: subagent
     effect: allow
     match:
-      - "*=$?"
-      - ": *"
-      - /bin/cp *
-      - /bin/echo *
-      - /bin/grep *
-      - /bin/ls *
-      - /bin/mkdir *
-      - /bin/printf *
-      - /bin/ps *
-      - /usr/bin/bash -n *
-      - /usr/bin/cmake *
-      - /usr/bin/ctest *
-      - /usr/bin/dpkg-deb --contents *
-      - /usr/bin/dpkg-deb --ctrl-tarfile *
-      - /usr/bin/dpkg-deb --field *
-      - /usr/bin/dpkg-deb --info *
-      - /usr/bin/dpkg-deb --show *
-      - /usr/bin/dpkg-deb --version
-      - /usr/bin/dpkg-deb -I *
-      - /usr/bin/dpkg-deb -W *
-      - /usr/bin/dpkg-deb -c *
-      - /usr/bin/dpkg-deb -f *
-      - /usr/bin/env *
-      - /usr/bin/find *
-      - /usr/bin/git *
-      - /usr/bin/grep *
-      - /usr/bin/head *
-      - /usr/bin/nl *
-      - /usr/bin/python3 *
-      - /usr/bin/readlink *
-      - /usr/bin/sed *
-      - /usr/bin/sha256sum *
-      - /usr/bin/sort *
-      - /usr/bin/stat *
-      - /usr/bin/strings *
-      - /usr/bin/tail *
-      - /usr/bin/tee *
-      - /usr/bin/wc *
-      - /usr/local/bin/cmake *
-      - IFS= read *
-      - awk *
-      - base64 *
-      - bash -n *
-      - c++ * -fsyntax-only *
-      - cat *
-      - clang++ * -fsyntax-only *
-      - clang-format *
-      - clang-tidy *
-      - clang-tidy-* *
-      - clangd *
-      - cmake *
-      - cmake-format *
-      - cmake-lint *
-      - cmp *
-      - comm *
-      - command -v *
-      - command clang-format *
-      - command ls *
-      - continue *
-      - cpack *
-      - cppcheck *
-      - ctest *
-      - cut *
-      - diff *
-      - dos2unix *
-      - doxygen *
-      - dpkg-deb --contents *
-      - dpkg-deb --ctrl-tarfile *
-      - dpkg-deb --field *
-      - dpkg-deb --info *
-      - dpkg-deb --show *
-      - dpkg-deb --version
-      - dpkg-deb -I *
-      - dpkg-deb -W *
-      - dpkg-deb -c *
-      - dpkg-deb -f *
-      - du *
-      - echo *
-      - env *
-      - exit *
-      - file *
-      - find *
-      - free *
-      - gersemi *
-      - getent *
-      - getent hosts *
-      - git *
-      - grep *
-      - head *
-      - id *
-      - ip *
-      - journalctl *
-      - jq *
-      - kiro-cli chat --help
-      - kiro-cli chat --list-sessions
-      - kiro-cli chat --list-sessions *
-      - ldd *
-      - lefthook *
-      - locale *
-      - ls *
-      - mkdir *
-      - mktemp *
-      - ninja *
-      - nl *
-      - nproc *
-      - od *
-      - paste *
-      - pdftotext *
-      - pgrep *
-      - pkg-config *
-      - prettier *
-      - print *
-      - printf *
-      - ps *
-      - pstree *
-      - pwd *
-      - pytest *
-      - python3 *
-      - read *
-      - readlink *
-      - realpath *
-      - rg *
-      - ruff *
-      - sed *
-      - set *
-      - setopt *
-      - sha256sum *
-      - shellcheck *
-      - sort *
-      - ss *
-      - stat *
-      - strings *
-      - systemd-analyze *
-      - tail *
-      - tar *
-      - tee *
-      - test *
-      - tr *
-      - true *
-      - type *
-      - uname *
-      - uncrustify *
-      - uniq *
-      - uptime *
-      - uv *
-      - wc *
-      - whence *
-      - which *
-      - wslpath *
-      - xargs *
-      - yapf *
+      - "*"
   - capability: workflow
     effect: allow
     match:
       - replace_remaining
+
   - capability: fs_read
     effect: allow
     match:
@@ -174,10 +22,105 @@ rules:
   - capability: fs_write
     effect: allow
     match:
-      - /tmp/**
-      - .agents/friction.log
-      - .agents/human-decisions.md
-  - capability: subagent
+      - "/tmp/agent-scratchpad/**"
+      - ".agents/friction.log"
+      - ".agents/human-decisions.md"
+
+  # --- Git Guardrails
+  - capability: shell
+    effect: ask
+    match:
+      - "git commit *"
+      - "git push *"
+      - "git reset *"
+
+  # --- Agent Scratchpad
+  - capability: shell
     effect: allow
     match:
-      - "*"
+      - "mkdir -p /tmp/agent-scratchpad/*"
+      - "mkdir /tmp/agent-scratchpad/*"
+      - "touch /tmp/agent-scratchpad/*"
+      - "cp * /tmp/agent-scratchpad/*"
+      - "mv /tmp/agent-scratchpad/* /tmp/agent-scratchpad/*"
+      - "rm -f /tmp/agent-scratchpad/*"
+      - "rm -rf /tmp/agent-scratchpad/[a-zA-Z0-9_-]*"
+      - "rm -r /tmp/agent-scratchpad/[a-zA-Z0-9_-]*"
+    exclude:
+      - "*..*"
+      - "*$*"
+      - "*~*"
+      - "*;*"
+      - "*&*"
+      - "*|*"
+
+  # --- Toolchain & Diagnostics
+  - capability: shell
+    effect: allow
+    match:
+      # C / C++ / CMake
+      - "c++ * -fsyntax-only *"
+      - "clang++ * -fsyntax-only *"
+      - "clang-format *"
+      - "clang-tidy *"
+      - "clang-tidy-* *"
+      - "clangd *"
+      - "cmake *"
+      - "cmake-format *"
+      - "cmake-lint *"
+      - "cpack *"
+      - "cppcheck *"
+      - "ctest *"
+      - "doxygen *"
+      - "gersemi *"
+      - "ninja *"
+      - "pkg-config *"
+      - "uncrustify *"
+
+      # Python
+      - "lefthook *"
+      - "prettier *"
+      - "pytest *"
+      - "python3 *"
+      - "ruff *"
+      - "shellcheck *"
+      - "uv *"
+      - "xmllint *"
+      - "yapf *"
+
+      # Packaging Inspection
+      - "dpkg-deb --contents *"
+      - "dpkg-deb --ctrl-tarfile *"
+      - "dpkg-deb --field *"
+      - "dpkg-deb --info *"
+      - "dpkg-deb --show *"
+      - "dpkg-deb --version"
+      - "dpkg-deb -I *"
+      - "dpkg-deb -W *"
+      - "dpkg-deb -c *"
+      - "dpkg-deb -f *"
+
+      # System, Text & Archive Utilities
+      - "awk *"
+      - "base64 *"
+      - "bash -n *"
+      - "dos2unix *"
+      - "env *"
+      - "getent *"
+      - "journalctl *"
+      - "jq *"
+      - "ldd *"
+      - "mktemp *"
+      - "pdftotext *"
+      - "pstree *"
+      - "sed *"
+      - "systemd-analyze *"
+      - "tar *"
+      - "tee *"
+      - "wslpath *"
+      - "xargs *"
+
+      # Kiro
+      - "kiro-cli chat --help"
+      - "kiro-cli chat --list-sessions"
+      - "kiro-cli chat --list-sessions *"

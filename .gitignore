@@ -5,3 +5,5 @@ home/.config/fish/
 home/.config/nvim/
 home/.config/fish/
 ./bin/
+
+__pycache__/

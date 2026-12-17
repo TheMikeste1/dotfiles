@@ -32,6 +32,7 @@ rules:
     match:
       - "git commit *"
       - "git push *"
+      - "git push"
       - "git reset *"
 
   # --- Agent Scratchpad
@@ -40,12 +41,13 @@ rules:
     match:
       - "mkdir -p /tmp/agent-scratchpad/*"
       - "mkdir /tmp/agent-scratchpad/*"
+      - "mktemp -d /tmp/agent-scratchpad/*"
       - "touch /tmp/agent-scratchpad/*"
       - "cp * /tmp/agent-scratchpad/*"
       - "mv /tmp/agent-scratchpad/* /tmp/agent-scratchpad/*"
-      - "rm -f /tmp/agent-scratchpad/*"
-      - "rm -rf /tmp/agent-scratchpad/[a-zA-Z0-9_-]*"
-      - "rm -r /tmp/agent-scratchpad/[a-zA-Z0-9_-]*"
+      - "rm -r /tmp/agent-scratchpad/*"
+      - "rm -rf /tmp/agent-scratchpad/*"
+      - "DESTDIR=/tmp/agent-scratchpad/* cmake *"
     exclude:
       - "*..*"
       - "*$*"
@@ -55,6 +57,17 @@ rules:
       - "*|*"
 
   # --- Toolchain & Diagnostics
+  - capability: shell
+    effect: allow
+    match:
+      - "test *"
+    exclude:
+      - "*$(*"
+      - "*`*"
+      - "*/etc/*"
+      - "*/.ssh/*"
+      - "*/.aws/*"
+
   - capability: shell
     effect: allow
     match:
@@ -78,6 +91,7 @@ rules:
       - "uncrustify *"
 
       # Python
+      - "/usr/bin/python3 *"
       - "lefthook *"
       - "prettier *"
       - "pytest *"
@@ -101,24 +115,39 @@ rules:
       - "dpkg-deb -f *"
 
       # System, Text & Archive Utilities
+      - "/bin/ls *"
       - "awk *"
       - "base64 *"
       - "bash -n *"
+      - "cd *"
+      - "command -v *"
+      - "cmp *"
       - "dos2unix *"
       - "env *"
+      - "exit *"
+      - "exit"
+      - "false"
+      - "find *"
+      - "/usr/bin/find *"
       - "getent *"
+      - "git *"
       - "journalctl *"
       - "jq *"
       - "ldd *"
       - "mktemp *"
+      - "nl *"
       - "pdftotext *"
       - "pstree *"
       - "sed *"
+      - "set *"
+      - "setopt *"
       - "systemd-analyze *"
       - "tar *"
       - "tee *"
+      - "true"
       - "wslpath *"
       - "xargs *"
+      - "wc *"
 
       # Kiro
       - "kiro-cli chat --help"

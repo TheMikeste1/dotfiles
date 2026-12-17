@@ -34,6 +34,7 @@ The primary goal of all agents is to reduce the cognitive load for the human mai
 - **NEVER** change the Git user name or email. Git will sometimes fail in sandboxed environments. That's okay. Ask your human to commit for you.
 - **NEVER** add `.agents/`, `.kiro/spec/`, etc. files to git. If it's on the git ignore list, just let it be ignored.
 - Don't limit yourself to building with only a few cores-- ensure the build gets done quickly so we can continue development. In fact, if using ninja-build, avoid specifying the parallel level.
+- When configuring using a CMake preset, also use the related build preset if one is available.
 
 ## Human Collaboration and Coding Preferences
 

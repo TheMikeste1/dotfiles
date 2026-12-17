@@ -70,3 +70,5 @@ bin/
 .kiro/settings/session-response-indexing.json
 
 .kiro/extensions/
+
+**/__pycache__/

@@ -148,6 +148,9 @@ rules:
       - "wslpath *"
       - "xargs *"
       - "wc *"
+      - "od *"
+      - "read *"
+      - "pgrep *"
 
       # Kiro
       - "kiro-cli chat --help"

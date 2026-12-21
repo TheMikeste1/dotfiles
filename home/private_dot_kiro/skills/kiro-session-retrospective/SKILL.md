@@ -13,10 +13,6 @@ durable improvements to skills, steering, workflows, or task planning. Treat a
 retrospective as historical testimony, not as proof of the final repository
 state.
 
-Use it only to fill gaps that task history, `.agents/friction.log`, review
-records, and final artifacts cannot explain. If those already identify the
-friction, record that and stop.
-
 ## Establish the collection boundary
 
 Before seeking approval or reading a session archive, establish the complete
@@ -49,6 +45,8 @@ repository state.
 1. Inspect only the approved session directories using direct listing and file
    reads. Do not use an empty generic content search as evidence that an
    archive, status, or transcript is absent.
+    - Also include `<session>/sub-executions/` to see subagent's work and
+      potentially `<session/tool-outputs/` to include tool output.
 2. For large transcripts, delegate bounded summaries to subagents. Each
    subagent may read only its assigned approved IDs and must report the files
    or transcript windows used.

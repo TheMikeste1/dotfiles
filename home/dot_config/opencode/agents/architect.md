@@ -18,6 +18,19 @@ permissions:
   - action: write
     resource: ".agents/*-review/**"
     effect: allow
+  # --- Friction capture and scratchpad (overrides the deny above) ---
+  - action: edit
+    resource: ".agents/friction.log"
+    effect: allow
+  - action: write
+    resource: ".agents/friction.log"
+    effect: allow
+  - action: edit
+    resource: "/tmp/agent-scratchpad/**"
+    effect: allow
+  - action: write
+    resource: "/tmp/agent-scratchpad/**"
+    effect: allow
   # --- Inspection and coordination ---
   - action: shell
     resource: "*"

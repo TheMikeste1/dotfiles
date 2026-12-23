@@ -72,7 +72,7 @@ Do NOT check off or queue subtasks you're not working on.
 
 - **Test Behavior, Not Mechanics:** Add or update focused tests for new behavior and bug fixes. Do not add unnecessary tests for straightforward mechanical refactors. Design production code to be unit-testable.
 - **Separate Test Speeds:** Keep quick unit tests distinct from slow integration or system tests, using the language or build system's appropriate mechanism.
-- **Comments Must Matter:** Avoid narrated code and LLM-style over-commenting. Comments should convey non-obvious rationale or constraints, clarify difficult logic, cite authoritative manuals/ICDs, or provide useful usage examples.
+- **Comments Must Matter:** Avoid narrated code and LLM-style over-commenting. Comments should convey non-obvious rationale or constraints, clarify difficult logic, cite authoritative manuals/ICDs, or provide useful usage examples. Never embed plan, task, or decision identifiers (e.g. "D3:", "N3:", "T4:") in code comments; the code must read on its own.
 
 ## Artifact and Evidence Retention
 

@@ -9,6 +9,13 @@ description: Apply when creating or revising a Kiro implementation spec with req
 When creating or revising an implementation spec, add a final, dependency-last task named **Continuous improvement review** unless the human explicitly excludes it. Place it after implementation, validation, and any checkpoint/review tasks; it is not a substitute for validating the feature itself.
 Name this steering file to ensure the implementers of the task understand their job.
 
+The goal of this task is to improve future work, not to ensure the current task was completed correctly.
+We want to extract, improve, and create new
+- Steering instructions
+- Skills
+- Workflows
+- User preferences and style
+
 The task must require the executor to:
 
 1. Read the final artifacts, not only the spec: the spec files, `.kiro/task.md` or `tasks.md` status history, `.agents/friction.log`, relevant `.agents/{skill,steering,workflow}-review/` records, and the files, test output, and command results the feature produced.

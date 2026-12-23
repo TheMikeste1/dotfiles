@@ -15,6 +15,25 @@ permissions:
   - action: write
     resource: ".agents/*-review/**"
     effect: allow
+  # --- Durable record files and scratchpad (overrides the deny above) ---
+  - action: edit
+    resource: ".agents/human-decisions.md"
+    effect: allow
+  - action: edit
+    resource: ".agents/friction.log"
+    effect: allow
+  - action: write
+    resource: ".agents/human-decisions.md"
+    effect: allow
+  - action: write
+    resource: ".agents/friction.log"
+    effect: allow
+  - action: edit
+    resource: "/tmp/agent-scratchpad/**"
+    effect: allow
+  - action: write
+    resource: "/tmp/agent-scratchpad/**"
+    effect: allow
   # --- Inspection ---
   - action: shell
     resource: "*"
